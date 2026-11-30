@@ -10,5 +10,11 @@ const line =
 
 const outputPath = "/output/entry.txt";
 
+// The gate allows 1-280 characters: fail loudly instead of
+// silently handing the judge an out-of-range line.
+if (line.length < 1 || line.length > 280) {
+  throw new Error(`line must be 1-280 characters, got ${line.length}`);
+}
+
 mkdirSync(dirname(outputPath), { recursive: true });
 writeFileSync(outputPath, line, "utf8");
